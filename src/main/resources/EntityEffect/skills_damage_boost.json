@@ -1,0 +1,11 @@
+{
+    "Name": "skills.effect.damage_boost",
+    "Duration": 5.0,
+    "Infinite": false,
+    "Debuff": false,
+    "OverlapBehavior": "Overwrite",
+    "Invulnerable": false,
+    "StatModifiers": {
+        "damage": 10.0
+    }
+}

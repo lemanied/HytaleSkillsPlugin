@@ -1,0 +1,329 @@
+# CombatSkills Configuration
+# Combat-only progression system with drop-in FFA arena
+
+# XP Settings
+xp:
+  # Base XP amount awarded per kill
+  player_kill: 50
+
+# Currency Settings (Dome gold system)
+currency:
+  gold_per_kill: 10
+  gold_loss_on_death: 5
+  gold_streak_bonus_per_kill: 2  # Extra gold per killstreak level
+
+# Bounty Settings
+bounties:
+  minimum_bounty: 50
+  payout_percentage: 75  # % of bounty paid to killer (rest cleared)
+
+# Heal-on-Kill Items (MANDATORY)
+heal_item:
+  type: "Bandage_Crude"  # Real Hytale item ID
+  quantity: 1
+  display_name: "&cCrude Bandage"
+  heal_amount: 2  # Hearts healed (crude bandage = basic healing)
+  dome_only: true  # Can only be used in Dome region
+
+# Starter Kit Settings
+# Items given on join/respawn. Only given if the player doesn't already have them.
+starter_kit:
+  helmet: "Armor_Iron_Head"
+  chestplate: "Armor_Iron_Chest"
+  leggings: "Armor_Iron_Legs"
+  boots: "Armor_Iron_Hands"
+  sword: "Weapon_Longsword_Iron"
+  dagger: "Weapon_Daggers_Iron"
+  bow: "Weapon_Shortbow_Combat"
+  arrows: "Weapon_Arrow_Iron"
+  arrow_quantity: 10
+  heal_item: "Potion_Health"
+  heal_item_quantity: 5
+
+# Killstreak Milestones
+killstreak_milestones:
+  5:
+    type: BROADCAST
+    message: "&e{player} is on a 5 killstreak!"
+  10:
+    type: GOLD
+    amount: 100
+  20:
+    type: BROADCAST
+    message: "&6{player} is DOMINATING with a 20 killstreak!"
+  30:
+    type: GOLD
+    amount: 250
+
+# Timed Events (server-wide multipliers)
+events:
+  double_xp:
+    name: "Double XP Weekend"
+    xp_multiplier: 2.0
+    gold_multiplier: 1.0
+  happy_hour:
+    name: "Happy Hour"
+    xp_multiplier: 1.5
+    gold_multiplier: 2.0
+  weekend_bonanza:
+    name: "Weekend Bonanza"
+    xp_multiplier: 1.75
+    gold_multiplier: 1.75
+
+# Arena Settings
+arena:
+  # Template world name (must exist on server)
+  template_world: "combatarena_pit_template"
+
+  # Number of instances to create for concurrent games
+  instances_per_arena: 3
+
+  # Maximum players per instance
+  max_players_per_instance: 20
+
+  # Combat tag duration in seconds
+  # Players cannot leave arena while in combat
+  combat_tag_seconds: 10
+
+  # Respawn behavior after death
+  # true = respawn to staging area (quick re-entry)
+  # false = respawn to lobby (must /join again)
+  respawn_to_staging: true
+
+  # Staging area spawn point (upper platform)
+  staging_spawn:
+    x: 0.0
+    y: 100.0
+    z: 0.0
+
+  # Pit spawn point (where players land when dropping)
+  pit_spawn:
+    x: 0.0
+    y: 50.0
+    z: 0.0
+
+  # Staging region boundaries (safe zone)
+  staging_region:
+    min:
+      x: -20.0
+      y: 95.0
+      z: -20.0
+    max:
+      x: 20.0
+      y: 110.0
+      z: 20.0
+
+  # Pit region boundaries (combat zone)
+  pit_region:
+    min:
+      x: -30.0
+      y: 40.0
+      z: -30.0
+    max:
+      x: 30.0
+      y: 60.0
+      z: 30.0
+
+# Messages
+# Note: Color codes use & format (e.g., &a = green, &c = red)
+# These will be converted to proper Hytale Message objects
+messages:
+  prefix: "&8[&cCombat&8]&r "
+
+  # Join messages
+  join_success: "&aWelcome to the Combat Pit!"
+  join_instructions: "&eDrop into the pit below to start fighting!"
+  join_arena_full: "&cArena is full."
+  join_queued: "&eNo arenas available. Added to queue."
+  join_in_combat: "&cCannot join while in combat!"
+
+  # Leave messages
+  leave_success: "&aYou left the arena."
+  leave_in_combat: "&cCannot leave while in combat! ({seconds}s)"
+  leave_not_in_arena: "&cYou are not in an arena."
+
+  # Combat messages
+  enter_pit: "&c&lEntering combat zone!"
+  death_respawn: "&cYou died! Drop back into the pit to continue fighting."
+
+  # XP messages
+  xp_gain: "&a+&e{amount} Combat XP"
+  level_up: "&6&lLEVEL UP! &eYou are now Combat Level {level}"
+
+  # Command messages
+  stats_header: "&8&m--------------------"
+  stats_title: "&6&lCombat Stats - &e{player}"
+  stats_level: "  &7Level: &a{level}"
+  stats_xp: "  &7XP: &e{xp} &8/ &e{next}"
+  stats_progress: "  &7Progress: &6{percentage}%"
+  stats_kills: "  &7Kills: &a{kills}"
+  stats_deaths: "  &7Deaths: &c{deaths}"
+  stats_kd: "  &7K/D Ratio: &e{kd}"
+
+  top_header: "&8&m--------------------"
+  top_title: "&6&lTop 10 Combat - &e{sort}"
+  top_entry: "  {rank}. &f{player} &8- &a{value}"
+
+# Quest System
+# Kill-based milestones with configurable rewards
+quests:
+  quest_5_kills:
+    name: "First Blood"
+    description: "Achieve 5 kills"
+    kills_required: 5
+    xp_reward: 100
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:iron_sword"
+        amount: 1
+        extra_data: null
+
+  quest_10_kills:
+    name: "Warrior"
+    description: "Achieve 10 kills"
+    kills_required: 10
+    xp_reward: 200
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:health_potion"
+        amount: 3
+        extra_data: null
+
+  quest_15_kills:
+    name: "Veteran"
+    description: "Achieve 15 kills"
+    kills_required: 15
+    xp_reward: 300
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:diamond_sword"
+        amount: 1
+        extra_data: null
+
+  quest_25_kills:
+    name: "Elite Fighter"
+    description: "Achieve 25 kills"
+    kills_required: 25
+    xp_reward: 500
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:enchanted_armor"
+        amount: 1
+        extra_data: null
+      reward2:
+        type: "CURRENCY"
+        value: "gold"
+        amount: 100
+        extra_data: null
+
+  quest_50_kills:
+    name: "Champion"
+    description: "Achieve 50 kills"
+    kills_required: 50
+    xp_reward: 1000
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:legendary_weapon"
+        amount: 1
+        extra_data: null
+      reward2:
+        type: "COMMAND"
+        value: "title {player} subtitle {\"text\":\"Champion Unlocked!\",\"color\":\"gold\"}"
+        amount: 1
+        extra_data: null
+
+  quest_100_kills:
+    name: "Master Slayer"
+    description: "Achieve 100 kills"
+    kills_required: 100
+    xp_reward: 2000
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:master_armor_set"
+        amount: 1
+        extra_data: null
+      reward2:
+        type: "CURRENCY"
+        value: "gold"
+        amount: 500
+        extra_data: null
+
+  quest_150_kills:
+    name: "Legendary Warrior"
+    description: "Achieve 150 kills"
+    kills_required: 150
+    xp_reward: 3000
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:legendary_armor_set"
+        amount: 1
+        extra_data: null
+      reward2:
+        type: "ITEM"
+        value: "hytale:rare_mount"
+        amount: 1
+        extra_data: null
+
+  quest_200_kills:
+    name: "God of War"
+    description: "Achieve 200 kills"
+    kills_required: 200
+    xp_reward: 5000
+    rewards:
+      reward1:
+        type: "ITEM"
+        value: "hytale:godly_weapon"
+        amount: 1
+        extra_data: null
+      reward2:
+        type: "ITEM"
+        value: "hytale:godly_armor_set"
+        amount: 1
+        extra_data: null
+      reward3:
+        type: "CURRENCY"
+        value: "gold"
+        amount: 1000
+        extra_data: null
+      reward4:
+        type: "COMMAND"
+        value: "title {player} title {\"text\":\"GOD OF WAR\",\"color\":\"red\",\"bold\":true}"
+        amount: 1
+        extra_data: null
+
+# Kit System
+kits:
+  default_kit: "warrior"
+
+# Clan System
+clans:
+  creation_cost: 500
+  max_members: 20
+  clan_xp_percentage: 10
+  max_clan_level: 25
+  tag_min_length: 2
+  tag_max_length: 4
+
+# Duel System (1v1 Ranked with ELO)
+duels:
+  elo_start: 1000
+  elo_k_factor: 32
+  gold_reward: 25
+  request_timeout_seconds: 30
+  countdown_seconds: 3
+
+# Battle Pass System
+battlepass:
+  season_name: "Season 1"
+  season_duration_days: 30
+  tiers: 50
+  bp_xp_per_kill: 5
+  bp_xp_per_duel_win: 15
+  premium_cost: 5000

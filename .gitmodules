@@ -1,0 +1,3 @@
+[submodule "docs/HytaleHQEconomy"]
+	path = docs/HytaleHQEconomy
+	url = https://github.com/hytale-hq/HytaleHQEconomy.git
